@@ -8,12 +8,13 @@ import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.*
 import androidx.glance.appwidget.action.ActionCallback
-import androidx.glance.appwidget.action.actionParametersOf
+import androidx.glance.action.actionParametersOf
+import androidx.glance.unit.sp
+import android.content.Intent
 import androidx.glance.layout.*
 import androidx.glance.unit.ColorProvider
 import androidx.compose.runtime.Composable
 import androidx.glance.action.ActionParameters
-import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.LocalSize
 import com.bodyos.MainActivity
 import com.bodyos.data.BodyRepository
@@ -83,7 +84,7 @@ private fun MediumContent(s: BodyState) {
             HabitButton("SLEEP", s.sleepDone, "sleep")
             HabitButton("EXERCISE", s.exercise, "exercise")
         }
-        Text("WEIGHT  ${s.weight?.let { "%.1f".format(it) } ?: "LOG"}  →", GlanceModifier.clickable(actionStartActivity<MainActivity>()).padding(top=6.dp), TextStyle(color=white, fontSize=12.sp))
+        Text("WEIGHT  ${s.weight?.let { "%.1f".format(it) } ?: "LOG"}  →", GlanceModifier.clickable(actionRunCallback<OpenAppAction>()).padding(top=6.dp), TextStyle(color=white, fontSize=12.sp))
     }
 }
 @Composable
@@ -127,7 +128,7 @@ private fun LargeContent(s: BodyState) {
 }
 @Composable
 private fun RowScope.HabitButton(label: String, done: Boolean, id: String, enabled: Boolean = true) {
-    Column(GlanceModifier.defaultWeight().padding(3.dp).clickable(if(enabled) actionRunCallback<WidgetAction>(actionParametersOf(actionKey to id)) else actionStartActivity<MainActivity>())) {
+    Column(GlanceModifier.defaultWeight().padding(3.dp).clickable(if(enabled) actionRunCallback<WidgetAction>(actionParametersOf(actionKey to id)) else actionRunCallback<OpenAppAction>())) {
         Text(if(done) "●" else "○", style=TextStyle(color=if(done) lime else muted, fontSize=17.sp))
         Text(label, style=TextStyle(color=if(enabled) white else muted, fontSize=9.sp))
     }
@@ -154,3 +155,13 @@ class BodyOsLargeWidget : BodyOsWidget()
 class BodyOsWidgetReceiver : GlanceAppWidgetReceiver() { override val glanceAppWidget = BodyOsWidget() }
 class BodyOsMediumWidgetReceiver : GlanceAppWidgetReceiver() { override val glanceAppWidget = BodyOsWidget() }
 class BodyOsLargeWidgetReceiver : GlanceAppWidgetReceiver() { override val glanceAppWidget = BodyOsWidget() }
+
+
+class OpenAppAction : ActionCallback {
+    override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
+        val intent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        context.startActivity(intent)
+    }
+}
