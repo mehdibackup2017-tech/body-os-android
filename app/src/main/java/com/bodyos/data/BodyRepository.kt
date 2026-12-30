@@ -58,7 +58,7 @@ class BodyRepository(private val context: Context) {
             "protein" -> s.copy(proteinOne = nowDone, proteinTwo = nowDone, streaks = streaks, completedToday = completed, streakBeforeToday = before)
             "shake" -> s.copy(shake = nowDone, streaks = streaks, completedToday = completed, streakBeforeToday = before)
             "creatine" -> s.copy(creatine = nowDone, streaks = streaks, completedToday = completed, streakBeforeToday = before)
-            "steps" -> s.copy(steps = nowDone, streaks = streaks, completedToday = completed, streaks = streaks, streakBeforeToday = before)
+            "steps" -> s.copy(steps = nowDone, streaks = streaks, completedToday = completed, streakBeforeToday = before)
             "sleep" -> s.copy(sleep = if (nowDone) 7.0 else 0.0, streaks = streaks, completedToday = completed, streakBeforeToday = before)
             "exercise" -> s.copy(exercise = nowDone, streaks = streaks, completedToday = completed, streakBeforeToday = before)
             else -> s
