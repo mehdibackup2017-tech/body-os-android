@@ -27,7 +27,7 @@ private val orange = ColorProvider(android.graphics.Color.rgb(255,159,10))
 private val black = ColorProvider(android.graphics.Color.BLACK)
 private val actionKey = ActionParameters.Key<String>("action")
 
-class BodyOsWidget : GlanceAppWidget() {
+open class BodyOsWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Responsive(setOf(DpSize(110.dp, 90.dp), DpSize(250.dp, 180.dp), DpSize(250.dp, 360.dp)))
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val s = BodyRepository(context).state.first()
@@ -148,6 +148,9 @@ class WidgetAction : ActionCallback {
         BodyOsLargeWidget().updateAll(context)
     }
 }
+class BodyOsMediumWidget : BodyOsWidget()
+class BodyOsLargeWidget : BodyOsWidget()
+
 class BodyOsWidgetReceiver : GlanceAppWidgetReceiver() { override val glanceAppWidget = BodyOsWidget() }
 class BodyOsMediumWidgetReceiver : GlanceAppWidgetReceiver() { override val glanceAppWidget = BodyOsWidget() }
 class BodyOsLargeWidgetReceiver : GlanceAppWidgetReceiver() { override val glanceAppWidget = BodyOsWidget() }
