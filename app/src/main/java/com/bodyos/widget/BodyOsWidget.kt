@@ -2,6 +2,8 @@ package com.bodyos.widget
 
 import android.content.Context
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.glance.unit.DpSize
 import androidx.glance.*
 import androidx.glance.text.*
 import androidx.glance.appwidget.action.actionRunCallback
@@ -9,7 +11,6 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.*
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.action.actionParametersOf
-import androidx.glance.unit.sp
 import android.content.Intent
 import androidx.glance.layout.*
 import androidx.glance.unit.ColorProvider
